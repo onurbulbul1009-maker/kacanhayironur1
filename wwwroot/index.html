@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onur'u Seviyo Musun?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            margin-top: 50px;
+            overflow-x: hidden;
+        }
+
+        #soru {
+            background-color: yellow;
+            font-size: 2em;
+            font-weight: bold;
+            padding: 15px 30px;
+            margin-bottom: 50px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            margin: 20px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #evet {
+            background-color: green;
+        }
+
+        #hayir {
+            background-color: red;
+        }
+
+        /* Büyük mesaj kutusu */
+        #mesaj {
+            display: none;
+            margin-top: 40px;
+            font-size: 2em;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        /* Kalp animasyonu */
+        .heart {
+            position: absolute;
+            color: #e74c3c;
+            font-size: 1.5em;
+            animation: floatUp 1s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="soru">ONUR'U SEVİYO MUSUN?</div>
+    <button id="evet">EVET</button>
+    <button id="hayir">HAYIR</button>
+
+    <div id="mesaj">BENDE SENİ SEVİYORUM ❤</div>
+
+    <script>
+        const hayir = document.getElementById("hayir");
+        const evet = document.getElementById("evet");
+        const mesaj = document.getElementById("mesaj");
+        const soru = document.getElementById("soru");
+
+        // HAYIR butonunu rastgele taşıma fonksiyonu
+        function moveButton() {
+            const maxX = window.innerWidth - hayir.offsetWidth - 20;
+            const maxY = window.innerHeight - hayir.offsetHeight - 20;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            hayir.style.position = "absolute";
+            hayir.style.left = x + "px";
+            hayir.style.top = y + "px";
+
+            soru.textContent = "EMİN MİSİN?"; // ← burası eklendi
+            createHeart(x + hayir.offsetWidth / 2, y); // kalp animasyonu
+        }
+
+        // HAYIR kaçma olayları
+        hayir.addEventListener("mouseover", moveButton);
+        hayir.addEventListener("touchstart", moveButton);
+        hayir.addEventListener("click", moveButton); // mobilde basınca da kaçsın
+
+        // EVET butonuna basınca mesaj göster + kalpler yağdır
+        evet.addEventListener("click", () => {
+            mesaj.style.display = "block";
+            startHeartRain();
+        });
+
+        // Kalp oluşturma fonksiyonu
+        function createHeart(x, y) {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.style.left = x + "px";
+            heart.style.top = y + "px";
+            heart.innerHTML = "❤";
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 1000);
+        }
+
+        // EVET tıklandıktan sonra kalplerin rastgele ekranda yağması
+        function startHeartRain() {
+            let count = 0;
+            const interval = setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = window.innerHeight;
+                createHeart(x, y);
+                count++;
+                if (count > 30) clearInterval(interval); // 30 kalp yağar
+            }, 100);
+        }
+    </script>
+</body>
+</html>
